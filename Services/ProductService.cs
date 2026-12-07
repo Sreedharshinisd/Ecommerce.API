@@ -1,3 +1,4 @@
+
 using Ecommerce.API.Data;
 using Ecommerce.API.DTOs;
 using Ecommerce.API.Interfaces;
@@ -24,7 +25,7 @@ public class ProductService : IProductService
                 ProductName = p.ProductName,
                 Description = p.Description,
                 Price = p.Price,
-                Stock = p.Stock,
+                Stock = p.StockQuantity,
                 CategoryId = p.CategoryId
             }).ToListAsync();
     }
@@ -41,7 +42,7 @@ public class ProductService : IProductService
             ProductName = p.ProductName,
             Description = p.Description,
             Price = p.Price,
-            Stock = p.Stock,
+            Stock = p.StockQuantity,
             CategoryId = p.CategoryId
         };
     }
@@ -53,7 +54,7 @@ public class ProductService : IProductService
             ProductName = dto.ProductName,
             Description = dto.Description,
             Price = dto.Price,
-            Stock = dto.Stock,
+            StockQuantity = dto.Stock,
             CategoryId = dto.CategoryId
         };
 
@@ -72,7 +73,7 @@ public class ProductService : IProductService
         product.ProductName = dto.ProductName;
         product.Description = dto.Description;
         product.Price = dto.Price;
-        product.Stock = dto.Stock;
+        product.StockQuantity = dto.Stock;
         product.CategoryId = dto.CategoryId;
 
         await _context.SaveChangesAsync();
