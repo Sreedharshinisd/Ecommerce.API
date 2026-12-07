@@ -1,0 +1,142 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Catalog</p>
+    <h1>Products</h1>
+    <p class="page-description">Manage the items available in your store.</p>
+  </div>
+  <span class="count-badge">{{ products.length }} products</span>
+</section>
+
+<div class="content-grid">
+  <section class="panel form-panel" aria-labelledby="create-product-heading">
+    <div class="panel-heading">
+      <div>
+        <h2 id="create-product-heading">Add a product</h2>
+        <p>Enter the product details below.</p>
+      </div>
+    </div>
+
+    <form [formGroup]="productForm" (ngSubmit)="createProduct()">
+      <label for="product-name">Product name <span aria-hidden="true">*</span></label>
+      <input
+        id="product-name"
+        formControlName="ProductName"
+        type="text"
+        placeholder="e.g. Everyday Backpack"
+        autocomplete="off"
+      />
+      @if (productForm.controls.ProductName.touched && productForm.controls.ProductName.invalid) {
+        <small class="field-error">Enter a product name.</small>
+      }
+
+      <label for="product-description">Description <span class="optional">(optional)</span></label>
+      <textarea
+        id="product-description"
+        formControlName="Description"
+        rows="3"
+        placeholder="Add product details"
+      ></textarea>
+
+      <div class="field-row">
+        <div>
+          <label for="product-price">Price</label>
+          <input id="product-price" formControlName="Price" type="number" min="0" step="0.01" />
+          @if (productForm.controls.Price.touched && productForm.controls.Price.invalid) {
+            <small class="field-error">Enter a price of zero or more.</small>
+          }
+        </div>
+        <div>
+          <label for="product-stock">Stock</label>
+          <input id="product-stock" formControlName="Stock" type="number" min="0" step="1" />
+          @if (productForm.controls.Stock.touched && productForm.controls.Stock.invalid) {
+            <small class="field-error">Enter a stock count of zero or more.</small>
+          }
+        </div>
+      </div>
+
+      <label for="product-category">Category <span aria-hidden="true">*</span></label>
+      <select id="product-category" formControlName="CategoryId">
+        <option [ngValue]="0" disabled>
+          {{ loadingCategories ? 'Loading categories…' : 'Choose a category' }}
+        </option>
+        @for (category of categories; track category.categoryId) {
+          <option [ngValue]="category.categoryId">{{ category.categoryName }}</option>
+        }
+      </select>
+      @if (productForm.controls.CategoryId.touched && productForm.controls.CategoryId.invalid) {
+        <small class="field-error">Choose a category.</small>
+      }
+      @if (categoryErrorMessage) {
+        <p class="notice error" role="alert">
+          Could not load categories: {{ categoryErrorMessage }}
+          <button class="text-button" type="button" (click)="loadCategories()">Try again</button>
+        </p>
+      } @else if (!loadingCategories && categories.length === 0) {
+        <p class="helper-message">Create a category before adding products.</p>
+      }
+
+      @if (successMessage) {
+        <p class="notice success" role="status">{{ successMessage }}</p>
+      }
+      @if (errorMessage) {
+        <p class="notice error" role="alert">{{ errorMessage }}</p>
+      }
+
+      <button
+        class="primary-button"
+        type="submit"
+        [disabled]="productForm.invalid || saving || loadingCategories || categories.length === 0"
+      >
+        {{ saving ? 'Saving…' : 'Create product' }}
+      </button>
+    </form>
+  </section>
+
+  <section class="panel table-panel" aria-labelledby="product-list-heading">
+    <div class="panel-heading">
+      <div>
+        <h2 id="product-list-heading">All products</h2>
+        <p>Products currently available in your store.</p>
+      </div>
+    </div>
+
+    @if (loadingProducts) {
+      <p class="loading-message" role="status">Loading products…</p>
+    } @else if (errorMessage && products.length === 0) {
+      <div class="empty-state">
+        <p>Products could not be loaded.</p>
+        <button class="secondary-button" type="button" (click)="loadProducts()">Try again</button>
+      </div>
+    } @else if (products.length === 0) {
+      <p class="empty-state">No products yet. Add your first product to get started.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Price</th>
+              <th scope="col">Stock</th>
+              <th scope="col">Category</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (product of products; track product.productId) {
+              <tr>
+                <td class="primary-cell">
+                  {{ product.productName }}
+                  @if (product.description) {
+                    <span class="product-description">{{ product.description }}</span>
+                  }
+                </td>
+                <td>{{ product.price | currency }}</td>
+                <td>{{ product.stock }}</td>
+                <td>{{ getCategoryName(product.categoryId) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</div>

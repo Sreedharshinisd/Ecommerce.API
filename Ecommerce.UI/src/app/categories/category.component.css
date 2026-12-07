@@ -1,0 +1,122 @@
+:host {
+  display: block;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.8fr) minmax(0, 1.6fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.form-panel form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+label {
+  margin-top: 0.5rem;
+  color: #334155;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+label span[aria-hidden='true'] {
+  color: #dc5b51;
+}
+
+.optional {
+  color: #8a94a5;
+  font-weight: 400;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #dce2ea;
+  border-radius: 0.55rem;
+  padding: 0.75rem 0.85rem;
+  background: #fff;
+  color: #1c2738;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #5377e7;
+  outline: 3px solid #5377e722;
+}
+
+.field-error {
+  color: #bd3f39;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0.55rem;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.primary-button {
+  margin-top: 0.5rem;
+  background: #3158d8;
+  color: #fff;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #2448c3;
+}
+
+.primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.secondary-button {
+  background: #eef2ff;
+  color: #3158d8;
+}
+
+.notice {
+  margin: 0.35rem 0 0;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.success {
+  background: #ecf8f0;
+  color: #237344;
+}
+
+.error {
+  background: #fff1ef;
+  color: #a93630;
+  overflow-wrap: anywhere;
+}
+
+.loading-message,
+.empty-state {
+  padding: 1.5rem 1rem;
+  color: #758196;
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0 0 0.85rem;
+}
+
+@media (max-width: 760px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}

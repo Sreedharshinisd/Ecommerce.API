@@ -1,0 +1,21 @@
+<div class="app-shell">
+  <header class="site-header">
+    <a class="brand" routerLink="/categories" aria-label="Ecommerce Admin home">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span>Ecommerce Admin</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a routerLink="/categories" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Categories
+      </a>
+      <a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Products
+      </a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <router-outlet />
+  </main>
+</div>

@@ -1,0 +1,93 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Catalog</p>
+    <h1>Categories</h1>
+    <p class="page-description">Organize the products in your store.</p>
+  </div>
+  <span class="count-badge">{{ categories.length }} categories</span>
+</section>
+
+<div class="content-grid">
+  <section class="panel form-panel" aria-labelledby="create-category-heading">
+    <div class="panel-heading">
+      <div>
+        <h2 id="create-category-heading">Add a category</h2>
+        <p>Give your product group a clear name.</p>
+      </div>
+    </div>
+
+    <form [formGroup]="categoryForm" (ngSubmit)="createCategory()">
+      <label for="category-name">Category name <span aria-hidden="true">*</span></label>
+      <input
+        id="category-name"
+        formControlName="CategoryName"
+        type="text"
+        placeholder="e.g. Home &amp; Living"
+        maxlength="200"
+        autocomplete="off"
+      />
+      @if (categoryForm.controls.CategoryName.touched && categoryForm.controls.CategoryName.invalid) {
+        <small class="field-error">Enter a category name (up to 200 characters).</small>
+      }
+
+      <label for="category-description">Description <span class="optional">(optional)</span></label>
+      <textarea
+        id="category-description"
+        formControlName="Description"
+        rows="4"
+        placeholder="Add a short description"
+        maxlength="1000"
+      ></textarea>
+
+      @if (successMessage) {
+        <p class="notice success" role="status">{{ successMessage }}</p>
+      }
+      @if (errorMessage) {
+        <p class="notice error" role="alert">{{ errorMessage }}</p>
+      }
+
+      <button class="primary-button" type="submit" [disabled]="categoryForm.invalid || saving">
+        {{ saving ? 'Saving…' : 'Create category' }}
+      </button>
+    </form>
+  </section>
+
+  <section class="panel table-panel" aria-labelledby="category-list-heading">
+    <div class="panel-heading">
+      <div>
+        <h2 id="category-list-heading">All categories</h2>
+        <p>Categories currently available in your store.</p>
+      </div>
+    </div>
+
+    @if (loading) {
+      <p class="loading-message" role="status">Loading categories…</p>
+    } @else if (errorMessage && categories.length === 0) {
+      <div class="empty-state">
+        <p>Categories could not be loaded.</p>
+        <button class="secondary-button" type="button" (click)="loadCategories()">Try again</button>
+      </div>
+    } @else if (categories.length === 0) {
+      <p class="empty-state">No categories yet. Create your first category to get started.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (category of categories; track category.categoryId) {
+              <tr>
+                <td class="primary-cell">{{ category.categoryName }}</td>
+                <td>{{ category.description || '—' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</div>
