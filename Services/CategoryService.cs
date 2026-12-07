@@ -1,3 +1,4 @@
+
 using Ecommerce.API.Data;
 using Ecommerce.API.DTOs;
 using Ecommerce.API.Interfaces;
@@ -21,7 +22,8 @@ public class CategoryService : ICategoryService
             .Select(c => new CategoryResponseDto
             {
                 CategoryId = c.CategoryId,
-                CategoryName = c.CategoryName
+                CategoryName = c.CategoryName,
+                Description = c.Description
             }).ToListAsync();
     }
 
@@ -34,7 +36,8 @@ public class CategoryService : ICategoryService
         return new CategoryResponseDto
         {
             CategoryId = category.CategoryId,
-            CategoryName = category.CategoryName
+            CategoryName = category.CategoryName,
+            Description = category.Description
         };
     }
 
@@ -42,13 +45,28 @@ public class CategoryService : ICategoryService
     {
         var category = new Category
         {
-            CategoryName = dto.CategoryName
+            CategoryName = dto.CategoryName,
+            Description = dto.Description
         };
 
         _context.Categories.Add(category);
         await _context.SaveChangesAsync();
 
         return (await GetByIdAsync(category.CategoryId))!;
+    }
+
+    public async Task<CategoryResponseDto?> UpdateAsync(int id, UpdateCategoryDto dto)
+    {
+        var category = await _context.Categories.FindAsync(id);
+
+        if (category == null) return null;
+
+        category.CategoryName = dto.CategoryName;
+        category.Description = dto.Description;
+
+        await _context.SaveChangesAsync();
+
+        return await GetByIdAsync(id);
     }
 
     public async Task<bool> DeleteAsync(int id)
