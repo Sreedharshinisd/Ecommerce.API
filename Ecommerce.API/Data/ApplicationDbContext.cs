@@ -34,11 +34,13 @@ public class ApplicationDbContext : DbContext
             entity.HasIndex(u => u.Email).IsUnique();
             entity.Property(u => u.PasswordHash).HasMaxLength(255).IsRequired();
 
+            entity.Property(u => u.Role).HasMaxLength(20).IsRequired();
+            entity.Property(u => u.AccountStatus).HasMaxLength(20).IsRequired();
+
             entity.HasOne(u => u.Cart)
                 .WithOne(c => c.User)
                 .HasForeignKey<Cart>(c => c.UserId);
         });
-
         // Category
         modelBuilder.Entity<Category>(entity =>
         {
