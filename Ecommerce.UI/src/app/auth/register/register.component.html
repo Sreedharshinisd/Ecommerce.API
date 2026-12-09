@@ -1,0 +1,65 @@
+<section class="auth-card" aria-labelledby="register-heading">
+  <p class="eyebrow">Join our store</p>
+  <h1 id="register-heading">Create your account</h1>
+  <p class="intro">Enter your details to get started.</p>
+
+  <form [formGroup]="registerForm" (ngSubmit)="submitRegistration()" novalidate>
+    <div class="form-field">
+      <label for="register-full-name">Full name</label>
+      <input
+        id="register-full-name"
+        formControlName="fullName"
+        type="text"
+        autocomplete="name"
+        maxlength="100"
+        placeholder="Your full name"
+      />
+      @if (registerForm.controls.fullName.touched && registerForm.controls.fullName.hasError('required')) {
+        <small class="field-error">Enter your full name.</small>
+      } @else if (registerForm.controls.fullName.touched && registerForm.controls.fullName.hasError('maxlength')) {
+        <small class="field-error">Your name must be 100 characters or fewer.</small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="register-email">Email</label>
+      <input
+        id="register-email"
+        formControlName="email"
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+      />
+      @if (registerForm.controls.email.touched && registerForm.controls.email.hasError('required')) {
+        <small class="field-error">Enter your email address.</small>
+      } @else if (registerForm.controls.email.touched && registerForm.controls.email.hasError('email')) {
+        <small class="field-error">Enter a valid email address.</small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="register-password">Password</label>
+      <input
+        id="register-password"
+        formControlName="password"
+        type="password"
+        autocomplete="new-password"
+        minlength="8"
+        placeholder="At least 8 characters"
+      />
+      @if (registerForm.controls.password.touched && registerForm.controls.password.hasError('required')) {
+        <small class="field-error">Enter a password.</small>
+      } @else if (registerForm.controls.password.touched && registerForm.controls.password.hasError('minlength')) {
+        <small class="field-error">Your password must be at least 8 characters.</small>
+      }
+    </div>
+
+    @if (statusMessage) {
+      <p class="status-message" role="status">{{ statusMessage }}</p>
+    }
+
+    <button class="primary-button" type="submit">Create account</button>
+  </form>
+
+  <p class="auth-switch">Already have an account? <a routerLink="/login">Log in</a></p>
+</section>

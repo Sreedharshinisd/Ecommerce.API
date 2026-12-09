@@ -1,0 +1,115 @@
+:host {
+  display: block;
+}
+
+.auth-card {
+  width: min(100%, 28rem);
+  margin: 1rem auto;
+  border: 1px solid #e7eaf0;
+  border-radius: 0.9rem;
+  padding: clamp(1.35rem, 5vw, 2rem);
+  background: #fff;
+  box-shadow: 0 8px 26px #1e2d4710;
+}
+
+.eyebrow {
+  margin-bottom: 0.4rem;
+  color: #5377e7;
+  font-size: 0.73rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin-bottom: 0.45rem;
+  color: #18243a;
+  font-size: clamp(1.65rem, 5vw, 2rem);
+  letter-spacing: -0.04em;
+}
+
+.intro {
+  margin-bottom: 1.5rem;
+  color: #758196;
+}
+
+form,
+.form-field {
+  display: grid;
+}
+
+form {
+  gap: 1rem;
+}
+
+.form-field {
+  gap: 0.45rem;
+}
+
+label {
+  color: #334155;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dce2ea;
+  border-radius: 0.55rem;
+  padding: 0.75rem 0.85rem;
+  background: #fff;
+  color: #1c2738;
+  font: inherit;
+}
+
+input:focus {
+  border-color: #5377e7;
+  outline: 3px solid #5377e722;
+}
+
+.field-error {
+  color: #bd3f39;
+}
+
+.status-message {
+  margin: 0;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  background: #eef2ff;
+  color: #3158d8;
+  font-size: 0.9rem;
+}
+
+.primary-button {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0.55rem;
+  padding: 0.7rem 1rem;
+  background: #3158d8;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.primary-button:hover {
+  background: #2448c3;
+}
+
+.auth-switch {
+  margin: 1.25rem 0 0;
+  color: #758196;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: #3158d8;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
