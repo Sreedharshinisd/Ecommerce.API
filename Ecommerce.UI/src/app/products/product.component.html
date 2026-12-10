@@ -4,7 +4,7 @@
     <h1>Products</h1>
     <p class="page-description">Manage the items available in your store.</p>
   </div>
-  <span class="count-badge">{{ products.length }} products</span>
+  <span class="count-badge">{{ totalCount }} products</span>
 </section>
 
 <div class="content-grid">
@@ -95,20 +95,84 @@
   <section class="panel table-panel" aria-labelledby="product-list-heading">
     <div class="panel-heading">
       <div>
-        <h2 id="product-list-heading">All products</h2>
-        <p>Products currently available in your store.</p>
+        <h2 id="product-list-heading">Product catalogue</h2>
+        <p>Search and browse products available in your store.</p>
       </div>
     </div>
 
+    <form class="search-panel" [formGroup]="searchForm" (ngSubmit)="applyFilters()">
+      <div class="search-row">
+        <div class="search-field">
+          <label for="product-search">Search by name</label>
+          <input
+            id="product-search"
+            formControlName="keyword"
+            type="search"
+            placeholder="Search products"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="search-field">
+          <label for="category-filter">Category</label>
+          <select id="category-filter" formControlName="categoryId">
+            <option [ngValue]="0">All categories</option>
+            @for (category of categories; track category.categoryId) {
+              <option [ngValue]="category.categoryId">{{ category.categoryName }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-field">
+          <label for="min-price">Minimum price</label>
+          <input id="min-price" formControlName="minPrice" type="number" min="0" step="0.01" />
+        </div>
+        <div class="search-field">
+          <label for="max-price">Maximum price</label>
+          <input id="max-price" formControlName="maxPrice" type="number" min="0" step="0.01" />
+        </div>
+        <div class="search-field">
+          <label for="sort-by">Sort by</label>
+          <select id="sort-by" formControlName="sortBy">
+            <option value="name">Name</option>
+            <option value="price">Price</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label for="sort-order">Order</label>
+          <select id="sort-order" formControlName="sortOrder">
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="search-actions">
+        <button class="primary-button" type="submit">Apply filters</button>
+        <button class="secondary-button" type="button" (click)="clearFilters()">Clear</button>
+      </div>
+    </form>
+
+    @if (searchErrorMessage) {
+      <p class="notice error" role="alert">
+        {{ searchErrorMessage }}
+        @if (products.length === 0) {
+          <button class="text-button" type="button" (click)="loadProducts()">Try again</button>
+        }
+      </p>
+    }
+
     @if (loadingProducts) {
       <p class="loading-message" role="status">Loading products…</p>
-    } @else if (errorMessage && products.length === 0) {
+    } @else if (searchErrorMessage && products.length === 0) {
       <div class="empty-state">
         <p>Products could not be loaded.</p>
         <button class="secondary-button" type="button" (click)="loadProducts()">Try again</button>
       </div>
     } @else if (products.length === 0) {
-      <p class="empty-state">No products yet. Add your first product to get started.</p>
+      <p class="empty-state">No products match your search.</p>
     } @else {
       <div class="table-wrap">
         <table>
@@ -137,6 +201,28 @@
           </tbody>
         </table>
       </div>
+
+      @if (totalPages > 1) {
+        <nav class="pagination" aria-label="Product catalogue pagination">
+          <button
+            class="secondary-button"
+            type="button"
+            [disabled]="pageNumber === 1"
+            (click)="goToPage(pageNumber - 1)"
+          >
+            Previous
+          </button>
+          <span>Page {{ pageNumber }} of {{ totalPages }}</span>
+          <button
+            class="secondary-button"
+            type="button"
+            [disabled]="pageNumber === totalPages"
+            (click)="goToPage(pageNumber + 1)"
+          >
+            Next
+          </button>
+        </nav>
+      }
     }
   </section>
 </div>

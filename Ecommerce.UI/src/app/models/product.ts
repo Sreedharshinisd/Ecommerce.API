@@ -14,3 +14,22 @@ export interface CreateProductRequest {
   Stock: number;
   CategoryId: number;
 }
+
+export interface ProductSearchQuery {
+  keyword?: string;
+  categoryId?: number;
+  minPrice?: number;
+  maxPrice?: number;
+  sortBy?: 'name' | 'price';
+  sortOrder?: 'asc' | 'desc';
+  pageNumber: number;
+  pageSize: number;
+}
+
+export interface ProductSearchResponse {
+  items: Product[];
+  totalCount: number;
+  pageNumber: number;
+  pageSize: number;
+  totalPages: number;
+}
