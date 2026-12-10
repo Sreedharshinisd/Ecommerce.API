@@ -81,6 +81,7 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<CartItem>(entity =>
         {
             entity.HasKey(ci => ci.CartItemId);
+            entity.HasIndex(ci => new { ci.CartId, ci.ProductId }).IsUnique();
             entity.ToTable(t => t.HasCheckConstraint("CK_CartItems_Quantity", "[Quantity] > 0"));
         });
 
