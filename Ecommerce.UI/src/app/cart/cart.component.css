@@ -1,0 +1,116 @@
+:host {
+  display: block;
+}
+
+.cart-panel {
+  width: min(900px, 100%);
+  margin: 0 auto;
+}
+
+.loading-message,
+.empty-state {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  color: #758196;
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0 0 0.85rem;
+}
+
+.notice {
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.error {
+  background: #fff1ef;
+  color: #a93630;
+  overflow-wrap: anywhere;
+}
+
+.secondary-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0.55rem;
+  padding: 0.7rem 1rem;
+  background: #eef2ff;
+  color: #3158d8;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.quantity-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.quantity-button {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid #dce2ea;
+  border-radius: 0.45rem;
+  background: #fff;
+  color: #3158d8;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quantity-button:disabled,
+.remove-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.quantity-value {
+  min-width: 1.5rem;
+  color: #28364d;
+  text-align: center;
+  font-weight: 700;
+}
+
+.remove-button {
+  border: 0;
+  padding: 0.35rem;
+  background: none;
+  color: #bd3f39;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.cart-total {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding: 1.25rem 0.75rem 0;
+  border-top: 1px solid #eef0f4;
+  color: #59667b;
+  font-size: 1rem;
+}
+
+.cart-total strong {
+  color: #18243a;
+  font-size: 1.25rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

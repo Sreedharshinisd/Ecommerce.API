@@ -1,0 +1,101 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Shopping</p>
+    <h1>My Cart</h1>
+    <p class="page-description">Review the products in your cart.</p>
+  </div>
+</section>
+
+@if (loading) {
+  <section class="panel">
+    <p class="loading-message" role="status">Loading cart…</p>
+  </section>
+} @else if (errorMessage && !cart) {
+  <section class="panel">
+    <div class="empty-state">
+      <p role="alert">{{ errorMessage }}</p>
+      <button class="secondary-button" type="button" (click)="loadCart()">Try again</button>
+    </div>
+  </section>
+} @else if (!cart || cart.items.length === 0) {
+  <section class="panel">
+    <div class="empty-state">
+      <p>Your cart is empty.</p>
+      <a class="secondary-button" routerLink="/products">Browse products</a>
+    </div>
+  </section>
+} @else {
+  <section class="panel cart-panel" aria-labelledby="cart-items-heading">
+    <div class="panel-heading">
+      <div>
+        <h2 id="cart-items-heading">Cart items</h2>
+        <p>{{ cart.items.length }} item(s) in your cart</p>
+      </div>
+    </div>
+
+    @if (errorMessage) {
+      <p class="notice error" role="alert">{{ errorMessage }}</p>
+    }
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Product</th>
+            <th scope="col">Unit price</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Subtotal</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of cart.items; track item.cartItemId) {
+            <tr>
+              <td class="primary-cell">{{ item.productName }}</td>
+              <td>{{ item.unitPrice | currency }}</td>
+              <td>
+                <div class="quantity-control" aria-label="Quantity for {{ item.productName }}">
+                  <button
+                    class="quantity-button"
+                    type="button"
+                    [disabled]="mutatingCartItemId === item.cartItemId"
+                    (click)="decreaseQuantity(item)"
+                    [attr.aria-label]="'Decrease quantity of ' + item.productName"
+                  >
+                    −
+                  </button>
+                  <span class="quantity-value">{{ item.quantity }}</span>
+                  <button
+                    class="quantity-button"
+                    type="button"
+                    [disabled]="mutatingCartItemId === item.cartItemId"
+                    (click)="increaseQuantity(item)"
+                    [attr.aria-label]="'Increase quantity of ' + item.productName"
+                  >
+                    +
+                  </button>
+                </div>
+              </td>
+              <td>{{ item.subtotal | currency }}</td>
+              <td>
+                <button
+                  class="remove-button"
+                  type="button"
+                  [disabled]="mutatingCartItemId === item.cartItemId"
+                  (click)="removeItem(item)"
+                >
+                  Remove
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cart-total">
+      <span>Cart total</span>
+      <strong>{{ cart.total | currency }}</strong>
+    </div>
+  </section>
+}
