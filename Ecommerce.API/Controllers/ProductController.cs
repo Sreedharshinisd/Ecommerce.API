@@ -25,6 +25,18 @@ public class ProductController : ControllerBase
     }
 
     [Authorize]
+    [HttpGet("search")]
+    public async Task<IActionResult> Search([FromQuery] ProductSearchQueryDto query)
+    {
+        if (query.MinPrice.HasValue && query.MaxPrice.HasValue && query.MinPrice > query.MaxPrice)
+        {
+            return BadRequest("minPrice cannot be greater than maxPrice.");
+        }
+
+        return Ok(await _productService.SearchAsync(query));
+    }
+
+    [Authorize]
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
     {

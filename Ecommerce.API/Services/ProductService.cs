@@ -30,6 +30,76 @@ public class ProductService : IProductService
             }).ToListAsync();
     }
 
+    public async Task<ProductSearchResponseDto> SearchAsync(ProductSearchQueryDto query)
+    {
+        IQueryable<Product> products = _context.Products.AsNoTracking();
+
+        if (!string.IsNullOrWhiteSpace(query.Keyword))
+        {
+            var keyword = query.Keyword.Trim();
+            products = products.Where(p => p.ProductName.Contains(keyword));
+        }
+
+        if (query.CategoryId.HasValue)
+        {
+            products = products.Where(p => p.CategoryId == query.CategoryId.Value);
+        }
+
+        if (query.MinPrice.HasValue)
+        {
+            products = products.Where(p => p.Price >= query.MinPrice.Value);
+        }
+
+        if (query.MaxPrice.HasValue)
+        {
+            products = products.Where(p => p.Price <= query.MaxPrice.Value);
+        }
+
+        var totalCount = await products.CountAsync();
+        var descending = string.Equals(query.SortOrder, "desc", StringComparison.OrdinalIgnoreCase);
+        var sortByPrice = string.Equals(query.SortBy, "price", StringComparison.OrdinalIgnoreCase);
+
+        IOrderedQueryable<Product> orderedProducts;
+        if (sortByPrice)
+        {
+            orderedProducts = descending
+                ? products.OrderByDescending(p => p.Price).ThenBy(p => p.ProductId)
+                : products.OrderBy(p => p.Price).ThenBy(p => p.ProductId);
+        }
+        else
+        {
+            orderedProducts = descending
+                ? products.OrderByDescending(p => p.ProductName).ThenBy(p => p.ProductId)
+                : products.OrderBy(p => p.ProductName).ThenBy(p => p.ProductId);
+        }
+
+        var skip = ((long)query.PageNumber - 1) * query.PageSize;
+        IReadOnlyList<ProductResponseDto> items = skip > int.MaxValue
+            ? Array.Empty<ProductResponseDto>()
+            : await orderedProducts
+                .Skip((int)skip)
+                .Take(query.PageSize)
+                .Select(p => new ProductResponseDto
+                {
+                    ProductId = p.ProductId,
+                    ProductName = p.ProductName,
+                    Description = p.Description ?? string.Empty,
+                    Price = p.Price,
+                    Stock = p.StockQuantity,
+                    CategoryId = p.CategoryId
+                })
+                .ToListAsync();
+
+        return new ProductSearchResponseDto
+        {
+            Items = items,
+            TotalCount = totalCount,
+            PageNumber = query.PageNumber,
+            PageSize = query.PageSize,
+            TotalPages = (int)Math.Ceiling(totalCount / (double)query.PageSize)
+        };
+    }
+
     public async Task<ProductResponseDto?> GetByIdAsync(int id)
     {
         var p = await _context.Products.FindAsync(id);
