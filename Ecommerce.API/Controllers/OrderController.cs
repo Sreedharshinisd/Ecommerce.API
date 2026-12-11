@@ -18,11 +18,21 @@ public class OrderController : ControllerBase
         _orderService = orderService;
     }
 
+    [HttpGet]
+    public async Task<IActionResult> GetOrderHistory()
+    {
+        if (!TryGetUserId(out var userId))
+        {
+            return Unauthorized();
+        }
+
+        return Ok(await _orderService.GetOrderHistoryAsync(userId));
+    }
+
     [HttpPost]
     public async Task<IActionResult> PlaceOrder()
     {
-        var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (!int.TryParse(userIdClaim, out var userId))
+        if (!TryGetUserId(out var userId))
         {
             return Unauthorized();
         }
@@ -35,5 +45,11 @@ public class OrderController : ControllerBase
         }
 
         return StatusCode(StatusCodes.Status201Created, result.Order);
+    }
+
+    private bool TryGetUserId(out int userId)
+    {
+        var value = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return int.TryParse(value, out userId);
     }
 }

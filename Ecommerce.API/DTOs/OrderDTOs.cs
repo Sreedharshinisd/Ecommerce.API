@@ -18,6 +18,15 @@ public class OrderResponseDto
         = Array.Empty<OrderItemResponseDto>();
 }
 
+public class OrderHistoryResponseDto
+{
+    public int OrderId { get; set; }
+    public DateTime OrderDate { get; set; }
+    public decimal TotalAmount { get; set; }
+    public string Status { get; set; } = string.Empty;
+    public int ItemCount { get; set; }
+}
+
 public enum OrderPlacementStatus
 {
     Success,

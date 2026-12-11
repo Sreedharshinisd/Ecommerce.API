@@ -15,6 +15,24 @@ public class OrderService : IOrderService
         _context = context;
     }
 
+    public async Task<IReadOnlyList<OrderHistoryResponseDto>> GetOrderHistoryAsync(int userId)
+    {
+        return await _context.Orders
+            .AsNoTracking()
+            .Where(order => order.UserId == userId)
+            .OrderByDescending(order => order.OrderDate)
+            .ThenByDescending(order => order.OrderId)
+            .Select(order => new OrderHistoryResponseDto
+            {
+                OrderId = order.OrderId,
+                OrderDate = order.OrderDate,
+                TotalAmount = order.TotalAmount,
+                Status = order.Status,
+                ItemCount = order.OrderItems.Count
+            })
+            .ToListAsync();
+    }
+
     public async Task<OrderPlacementResult> PlaceOrderAsync(int userId)
     {
         await using var transaction = await _context.Database.BeginTransactionAsync();
