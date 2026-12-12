@@ -29,6 +29,23 @@ public class OrderController : ControllerBase
         return Ok(await _orderService.GetOrderHistoryAsync(userId));
     }
 
+    [HttpGet("{orderId:int}")]
+    public async Task<IActionResult> GetOrderDetails(int orderId)
+    {
+        if (!TryGetUserId(out var userId))
+        {
+            return Unauthorized();
+        }
+
+        var order = await _orderService.GetOrderDetailsAsync(orderId, userId);
+        if (order == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(order);
+    }
+
     [HttpPost]
     public async Task<IActionResult> PlaceOrder()
     {

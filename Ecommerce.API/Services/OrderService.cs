@@ -33,6 +33,30 @@ public class OrderService : IOrderService
             .ToListAsync();
     }
 
+    public async Task<OrderDetailsResponseDto?> GetOrderDetailsAsync(
+        int orderId,
+        int userId)
+    {
+        return await _context.Orders
+            .AsNoTracking()
+            .Where(order => order.OrderId == orderId && order.UserId == userId)
+            .Select(order => new OrderDetailsResponseDto
+            {
+                OrderId = order.OrderId,
+                OrderDate = order.OrderDate,
+                Status = order.Status,
+                TotalAmount = order.TotalAmount,
+                Items = order.OrderItems.Select(item => new OrderProductDetailResponseDto
+                {
+                    ProductId = item.ProductId,
+                    ProductName = item.Product!.ProductName,
+                    Quantity = item.Quantity,
+                    UnitPrice = item.UnitPrice
+                }).ToList()
+            })
+            .FirstOrDefaultAsync();
+    }
+
     public async Task<OrderPlacementResult> PlaceOrderAsync(int userId)
     {
         await using var transaction = await _context.Database.BeginTransactionAsync();
